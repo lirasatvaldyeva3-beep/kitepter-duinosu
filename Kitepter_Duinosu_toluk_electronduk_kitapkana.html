@@ -1,0 +1,1344 @@
+
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Китептер дүйнөсү</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f7f1e7;
+    color: #4b3024;
+    font-family: 'Nunito', sans-serif;
+}
+
+header {
+    background: #fffaf2;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 3px 15px #00000010;
+}
+
+.logo {
+    font: bold 24px 'Playfair Display', serif;
+    color: #75482f;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #684832;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #bd9464;
+}
+
+.header-btn, .main-btn {
+    background: #805337;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.hero {
+    padding: 75px 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    background: linear-gradient(120deg, #f5ead9, #fffaf1);
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero h1 {
+    font: bold clamp(38px, 5vw, 65px) 'Playfair Display', serif;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #a77d54;
+}
+
+.hero p {
+    color: #80674f;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.hero-image {
+    flex: 1;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 180px 180px 20px 20px;
+    box-shadow: 12px 12px 0 #d9bd9d;
+}
+
+.quote {
+    text-align: center;
+    background: #684832;
+    color: white;
+    padding: 40px 15px;
+}
+
+.quote h2 {
+    font: 27px 'Playfair Display', serif;
+}
+
+.section {
+    padding: 70px 8%;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.heading span {
+    color: #a2764f;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.heading h2 {
+    font: 36px 'Playfair Display', serif;
+    margin: 12px 0;
+}
+
+.heading p {
+    color: #927a64;
+}
+
+.search-area {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.search-area input,
+.search-area select {
+    padding: 14px;
+    border: 1px solid #e1cdb5;
+    background: #fffaf2;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.search-area input {
+    width: 320px;
+}
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.book-card {
+    background: #fffaf2;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px #56372315;
+    transition: .3s;
+}
+
+.book-card:hover {
+    transform: translateY(-7px);
+}
+
+.book-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.book-info {
+    padding: 18px;
+}
+
+.category {
+    color: #a4774f;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.book-info h3 {
+    font: 21px 'Playfair Display', serif;
+    margin: 8px 0;
+}
+
+.book-info p {
+    color: #927d68;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.price {
+    font-size: 19px;
+    font-weight: bold;
+    color: #805337;
+    margin: 12px 0;
+}
+
+.book-info button {
+    background: #805337;
+    color: white;
+    padding: 9px 15px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    margin: 4px 3px 0 0;
+}
+
+.book-info button:hover {
+    background: #b17b4e;
+}
+
+.categories {
+    background: #efe3d2;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.category-box {
+    background: #fffaf2;
+    text-align: center;
+    padding: 30px 15px;
+    border-radius: 18px;
+    font-size: 32px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.category-box:hover {
+    background: #805337;
+    color: white;
+    transform: scale(1.04);
+}
+
+.category-box h3 {
+    font-size: 17px;
+    margin-top: 12px;
+}
+
+.add-section {
+    background: #fffaf2;
+}
+
+#bookForm {
+    max-width: 600px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: #f5ebdd;
+    padding: 28px;
+    border-radius: 18px;
+}
+
+#bookForm input,
+#bookForm select,
+#bookForm textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dfc9ad;
+    border-radius: 9px;
+    background: #fffdf9;
+    font-family: inherit;
+}
+
+#bookForm label {
+    font-weight: bold;
+    font-size: 13px;
+}
+
+#bookForm button {
+    padding: 14px;
+    font-size: 15px;
+}
+
+.about {
+    text-align: center;
+    padding: 65px 12%;
+    background: linear-gradient(#65442fe8,#65442fe8),
+    url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1200') center/cover;
+    color: white;
+}
+
+.about h2 {
+    font: 35px 'Playfair Display', serif;
+    margin-bottom: 20px;
+}
+
+.about p {
+    line-height: 1.9;
+}
+
+footer {
+    background: #3d291f;
+    color: #ead8c3;
+    text-align: center;
+    padding: 30px;
+    line-height: 2;
+}
+
+@media(max-width: 750px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 50px 6%;
+    }
+
+    .hero-image img {
+        height: 270px;
+    }
+
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .section {
+        padding: 50px 5%;
+    }
+}
+
+/* ===== МЕНЮГА ЖАРАША ФОНДУ ӨЗГӨРТҮҮ ===== */
+body {
+    transition: background 0.6s ease;
+}
+
+/* Ар бир бөлүм үчүн өзүнчө түс темасы */
+body[data-page="home"] {
+    background: #f7f1e7;
+}
+body[data-page="home"] .hero {
+    background: linear-gradient(120deg, #f5ead9, #fffaf1);
+}
+body[data-page="home"] .quote {
+    background: #684832;
+}
+body[data-page="home"] .section {
+    background-color: #f7f1e7;
+}
+
+body[data-page="books"] {
+    background: #edf1e5;
+}
+body[data-page="books"] .hero,
+body[data-page="books"] .section {
+    background: linear-gradient(135deg, #edf1e5, #dce8d2);
+}
+body[data-page="books"] .quote {
+    background: #526b4b;
+}
+
+body[data-page="categories"] {
+    background: #f3e8d9;
+}
+body[data-page="categories"] .hero,
+body[data-page="categories"] .section {
+    background: linear-gradient(135deg, #f3e8d9, #ead6bd);
+}
+body[data-page="categories"] .quote {
+    background: #805337;
+}
+
+body[data-page="add"] {
+    background: #f6e9e6;
+}
+body[data-page="add"] .hero,
+body[data-page="add"] .section {
+    background: linear-gradient(135deg, #f6e9e6, #efd7d0);
+}
+body[data-page="add"] .quote {
+    background: #895b55;
+}
+
+body[data-page="about"] {
+    background: #e8eff0;
+}
+body[data-page="about"] .hero,
+body[data-page="about"] .section {
+    background: linear-gradient(135deg, #e8eff0, #d5e3e5);
+}
+body[data-page="about"] .quote {
+    background: #526d73;
+}
+
+/* Категория жана китеп кошуу бөлүмдөрүнүн өзүнүн фону темага баш ийет */
+body[data-page="books"] .categories,
+body[data-page="categories"] .categories {
+    background: linear-gradient(135deg, #e4ecd9, #d5e2c8);
+}
+body[data-page="add"] .add-section {
+    background: linear-gradient(135deg, #f6e9e6, #efd7d0);
+}
+body[data-page="about"] .about {
+    background:
+      linear-gradient(#526d73d9, #526d73d9),
+      url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1200') center/cover;
+}
+
+
+/* ===== КЕҢЕЙТИЛГЕН ЭЛЕКТРОНДУК КИТЕПКАНА ===== */
+header { gap: 18px; }
+nav { align-items: center; gap: 13px; }
+nav a, .nav-dropdown summary {
+    text-decoration: none;
+    color: #684832;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    list-style: none;
+    white-space: nowrap;
+}
+nav a:hover, .nav-dropdown summary:hover { color: #bd9464; }
+.nav-dropdown { position: relative; }
+.nav-dropdown summary::-webkit-details-marker { display: none; }
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    min-width: 205px;
+    padding: 10px;
+    border-radius: 13px;
+    background: #fffaf2;
+    box-shadow: 0 12px 30px #3d291f20;
+    display: grid;
+    gap: 12px;
+    z-index: 30;
+}
+.dropdown-menu a { padding: 7px 9px; white-space: normal; }
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: #805337;
+    color: white;
+    border-radius: 10px;
+    padding: 9px 13px;
+    font-size: 20px;
+    cursor: pointer;
+}
+.feature-section { background: #f7f1e7; }
+.alternate-section { background: #efe3d2; }
+.empty-state {
+    text-align: center;
+    padding: 24px;
+    color: #927a64;
+    background: #fffaf2;
+    border-radius: 14px;
+    margin-top: 15px;
+}
+.book-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.book-actions button { margin: 0; }
+.book-actions .favorite-btn { background: #a34f55; }
+.book-actions .favorite-btn.is-favorite { background: #c33d52; }
+.book-actions .shelf-btn { background: #60734e; }
+.book-actions .small-muted { background: #8b7968; }
+.shelf-filter {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: -10px 0 28px;
+}
+.shelf-filter select {
+    padding: 11px 14px;
+    border: 1px solid #e1cdb5;
+    border-radius: 10px;
+    background: #fffaf2;
+    color: #4b3024;
+}
+.author-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+}
+.author-card {
+    background: #fffaf2;
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    box-shadow: 0 8px 25px #56372312;
+}
+.author-avatar {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 12px;
+    background: #ead8c3;
+    font-size: 27px;
+}
+.author-card h3 { font: 20px 'Playfair Display', serif; margin-bottom: 7px; }
+.author-card p { color: #927d68; font-size: 13px; margin-bottom: 12px; }
+.author-card button {
+    background: #805337; color: white; border: 0; border-radius: 20px;
+    padding: 9px 15px; cursor: pointer;
+}
+.contact-section { background: #f1e7da; }
+.contact-form {
+    max-width: 620px; margin: auto; display: flex; flex-direction: column;
+    gap: 12px; background: #fffaf2; padding: 28px; border-radius: 18px;
+    box-shadow: 0 8px 25px #56372312;
+}
+.contact-form label { font-weight: 700; font-size: 13px; }
+.contact-form input, .contact-form textarea {
+    width: 100%; padding: 13px; border: 1px solid #dfc9ad;
+    border-radius: 9px; background: #fffdf9; font: inherit;
+}
+.contact-form button { margin-top: 8px; }
+.form-note { color: #927d68; font-size: 12px; line-height: 1.6; }
+.book-status {
+    display: inline-block; margin: 6px 0; padding: 5px 9px;
+    border-radius: 20px; background: #e6eddf; color: #526b4b;
+    font-size: 11px; font-weight: 700;
+}
+@media(max-width: 1050px) {
+    .menu-toggle { display: inline-block; }
+    header { justify-content: space-between; }
+    nav {
+        display: none; width: 100%; flex-direction: column; align-items: stretch;
+        gap: 12px; padding: 14px; background: #fffaf2; border-radius: 14px;
+    }
+    nav.open { display: flex; }
+    nav a, .nav-dropdown summary { display: block; padding: 5px; }
+    .dropdown-menu {
+        position: static; box-shadow: none; margin: 8px 0 0 12px;
+        background: #f5ebdd;
+    }
+}
+@media(max-width: 520px) {
+    .logo { font-size: 20px; }
+    .header-btn { padding: 10px 13px; font-size: 13px; }
+    .contact-form { padding: 20px; }
+}
+
+
+body[data-page="newBooks"] { background: #edf1e5; }
+body[data-page="newBooks"] .feature-section { background: linear-gradient(135deg,#edf1e5,#dce8d2); }
+body[data-page="popularBooks"] { background: #f3e8d9; }
+body[data-page="popularBooks"] .feature-section { background: linear-gradient(135deg,#f3e8d9,#ead6bd); }
+body[data-page="favorites"] { background: #f7e9e8; }
+body[data-page="favorites"] .feature-section { background: linear-gradient(135deg,#f7e9e8,#efd7d3); }
+body[data-page="myShelf"] { background: #e8eff0; }
+body[data-page="myShelf"] .feature-section { background: linear-gradient(135deg,#e8eff0,#d5e3e5); }
+body[data-page="authors"] { background: #f0e9dd; }
+body[data-page="authors"] .feature-section { background: linear-gradient(135deg,#f0e9dd,#e4d5c1); }
+body[data-page="contact"] { background: #f2e8e3; }
+body[data-page="contact"] .contact-section { background: linear-gradient(135deg,#f2e8e3,#e8d4ca); }
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">📚 Китептер дүйнөсү</div>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Менюну ачуу" aria-expanded="false">☰</button>
+
+    <nav id="mainNav">
+        <a href="#home">🏠 Башкы бет</a>
+        <details class="nav-dropdown">
+            <summary>📚 Китепкана ▾</summary>
+            <div class="dropdown-menu">
+                <a href="#books">Бардык китептер</a>
+                <a href="#categories">Категориялар</a>
+                <a href="#newBooks">Жаңы китептер</a>
+                <a href="#popularBooks">Популярдуу</a>
+                <a href="#authors">Авторлор</a>
+            </div>
+        </details>
+        <a href="#favorites">❤️ Сүйүктүүлөр</a>
+        <a href="#myShelf">📖 Менин текчем</a>
+        <a href="#add">➕ Китеп кошуу</a>
+        <a href="#about">ℹ️ Биз жөнүндө</a>
+        <a href="#contact">☎️ Байланыш</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span>БИЛИМДИН БУЛАГЫ — КИТЕП</span>
+
+        <h1>
+            Китептер дүйнөсүнө
+            <span>кош келиңиз!</span>
+        </h1>
+
+        <p>
+            Ар бир китеп — жаңы дүйнөнүн эшиги.
+            Оку, изден жана кыялыңды ишке ашыр!
+        </p>
+
+        <a href="#books" class="main-btn">
+            Китептерди көрүү →
+        </a>
+    </div>
+
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=900" alt="Китепкана">
+    </div>
+</section>
+
+<section class="quote">
+    <h2>«Китеп — адамдын эң жакын досу»</h2>
+    <p>Көп окуган адам көптү билет.</p>
+</section>
+
+<section class="section" id="books">
+
+    <div class="heading">
+        <span>БИЗДИН КИТЕПКАНА</span>
+        <h2>Бардык китептер</h2>
+        <p>Өзүңө жаккан китепти танда!</p>
+    </div>
+
+    <div class="search-area">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 Китеп издөө..."
+        >
+
+        <select id="categoryFilter">
+            <option value="all">Бардык категориялар</option>
+            <option value="Жомок">Жомоктор</option>
+            <option value="Роман">Романдар</option>
+            <option value="Илим">Илимий китептер</option>
+            <option value="Балдар">Балдар адабияты</option>
+        </select>
+    </div>
+
+    <div class="book-grid" id="bookGrid">
+
+        <article class="book-card" data-category="Роман">
+            <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=500" alt="Ак кеме">
+            <div class="book-info">
+                <span class="category">РОМАН</span>
+                <h3>Ак кеме</h3>
+                <p>Автор: Чыңгыз Айтматов</p>
+                <p>Кызыктуу адабий чыгарма.</p>
+                <div class="price">350 сом</div>
+                <button onclick="readBook('Ак кеме')">Маалымат</button>
+            </div>
+        </article>
+
+        <article class="book-card" data-category="Жомок">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500" alt="Сыйкырдуу дүйнө">
+            <div class="book-info">
+                <span class="category">ЖОМОК</span>
+                <h3>Сыйкырдуу дүйнө</h3>
+                <p>Автор: Элдик жомок</p>
+                <p>Балдар үчүн кызыктуу жомок.</p>
+                <div class="price">180 сом</div>
+                <button onclick="readBook('Сыйкырдуу дүйнө')">Маалымат</button>
+            </div>
+        </article>
+
+        <article class="book-card" data-category="Илим">
+            <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?w=500" alt="Илим жана билим">
+            <div class="book-info">
+                <span class="category">ИЛИМ</span>
+                <h3>Илим жана билим</h3>
+                <p>Автор: Ар түрдүү авторлор</p>
+                <p>Жаңы маалыматтар дүйнөсү.</p>
+                <div class="price">420 сом</div>
+                <button onclick="readBook('Илим жана билим')">Маалымат</button>
+            </div>
+        </article>
+
+        <article class="book-card" data-category="Балдар">
+            <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=500" alt="Кызыктуу окуялар">
+            <div class="book-info">
+                <span class="category">БАЛДАР</span>
+                <h3>Кызыктуу окуялар</h3>
+                <p>Автор: Ар түрдүү авторлор</p>
+                <p>Балдар үчүн тарбиялык окуялар.</p>
+                <div class="price">250 сом</div>
+                <button onclick="readBook('Кызыктуу окуялар')">Маалымат</button>
+            </div>
+        </article>
+
+    </div>
+
+    <p id="emptyMessage" hidden style="text-align:center;padding:25px;">
+        Китеп табылган жок.
+    </p>
+
+</section>
+
+<section class="section categories" id="categories">
+    <div class="heading">
+        <span>КИТЕПТЕРДИН ТҮРЛӨРҮ</span>
+        <h2>Категориялар</h2>
+    </div>
+
+    <div class="category-grid">
+        <div class="category-box" onclick="selectCategory('Жомок')">
+            📖
+            <h3>Жомоктор</h3>
+        </div>
+
+        <div class="category-box" onclick="selectCategory('Роман')">
+            🌹
+            <h3>Романдар</h3>
+        </div>
+
+        <div class="category-box" onclick="selectCategory('Илим')">
+            🔬
+            <h3>Илим</h3>
+        </div>
+
+        <div class="category-box" onclick="selectCategory('Балдар')">
+            🧸
+            <h3>Балдар адабияты</h3>
+        </div>
+    </div>
+</section>
+
+
+<section class="section feature-section" id="newBooks">
+    <div class="heading">
+        <span>ЖАҢЫ КЕЛГЕН КИТЕПТЕР</span>
+        <h2>✨ Жаңы китептер</h2>
+        <p>Китепканага акыркы кошулган китептер.</p>
+    </div>
+    <div class="book-grid" id="newBooksGrid"></div>
+    <p class="empty-state" id="newBooksEmpty" hidden>Азырынча жаңы китептер жок.</p>
+</section>
+
+<section class="section feature-section alternate-section" id="popularBooks">
+    <div class="heading">
+        <span>ОКУРМАНДАР ТАНДАГАН</span>
+        <h2>🔥 Популярдуу китептер</h2>
+        <p>Көп каралган китептердин тизмеси.</p>
+    </div>
+    <div class="book-grid" id="popularBooksGrid"></div>
+    <p class="empty-state" id="popularBooksEmpty" hidden>Азырынча маалымат жок.</p>
+</section>
+
+<section class="section feature-section" id="favorites">
+    <div class="heading">
+        <span>СИЗ ТАНДАГАН КИТЕПТЕР</span>
+        <h2>❤️ Сүйүктүүлөр</h2>
+        <p>Жүрөк белгисин басып, жактырган китептериңизди сактаңыз.</p>
+    </div>
+    <div class="book-grid" id="favoritesGrid"></div>
+    <p class="empty-state" id="favoritesEmpty">Сүйүктүүлөр тизмеси азырынча бош.</p>
+</section>
+
+<section class="section feature-section alternate-section" id="myShelf">
+    <div class="heading">
+        <span>ЖЕКЕ ОКУУ БУРЧУҢУЗ</span>
+        <h2>📖 Менин китеп текчем</h2>
+        <p>Китептердин окуу абалын белгилеп, өзүңүздүн окуу тарыхыңызды түзүңүз.</p>
+    </div>
+    <div class="shelf-filter">
+        <label for="shelfFilter">Көрсөтүү:</label>
+        <select id="shelfFilter">
+            <option value="all">Бардыгы</option>
+            <option value="want">Окуйм</option>
+            <option value="reading">Окуп жатам</option>
+            <option value="finished">Окуп бүттүм</option>
+        </select>
+    </div>
+    <div class="book-grid" id="shelfGrid"></div>
+    <p class="empty-state" id="shelfEmpty">Китеп текчеңиз азырынча бош. Китеп карточкасынан «Текчеме кошуу» баскычын басыңыз.</p>
+</section>
+
+<section class="section feature-section" id="authors">
+    <div class="heading">
+        <span>КИТЕП ЖАРАТКАН АДАМДАР</span>
+        <h2>✍️ Авторлор</h2>
+        <p>Авторду тандап, анын китептерин караңыз.</p>
+    </div>
+    <div class="author-grid" id="authorsGrid"></div>
+    <p class="empty-state" id="authorsEmpty" hidden>Авторлор табылган жок.</p>
+</section>
+
+<section class="section add-section" id="add">
+
+    <div class="heading">
+        <span>ЭЛЕКТРОНДУК КИТЕПКАНА</span>
+        <h2>Жаңы китеп кошуу</h2>
+        <p>Китеп тууралуу маалыматтарды толтур.</p>
+    </div>
+
+    <form id="bookForm">
+
+        <label>Китептин аталышы</label>
+        <input type="text" id="bookName" required>
+
+        <label>Автордун аты</label>
+        <input type="text" id="bookAuthor" required>
+
+        <label>Категория</label>
+        <select id="bookCategory" required>
+            <option value="">Категорияны танда</option>
+            <option value="Жомок">Жомок</option>
+            <option value="Роман">Роман</option>
+            <option value="Илим">Илим</option>
+            <option value="Балдар">Балдар</option>
+        </select>
+
+        <label>Китептин баасы (сом)</label>
+        <input type="number" id="bookPrice" min="0" required placeholder="Мисалы: 350">
+
+        <label>Сүрөттүн шилтемеси (милдеттүү эмес)</label>
+        <input type="url" id="bookImage" placeholder="https://...">
+
+        <label>Китеп жөнүндө маалымат</label>
+        <textarea id="bookDescription" rows="4"></textarea>
+
+        <label>PDF китеп (милдеттүү эмес)</label>
+        <input type="file" id="bookPdf" accept="application/pdf">
+
+        <button type="submit" class="main-btn">
+            Китепти кошуу +
+        </button>
+
+    </form>
+</section>
+
+<section class="about" id="about">
+    <h2>Биз жөнүндө</h2>
+
+    <p>
+        «Китептер дүйнөсү» — билим алууну,
+        китеп окууну жана жаңы маалыматтарды
+        үйрөнүүнү сүйгөндөр үчүн түзүлгөн
+        электрондук китепкана.
+    </p>
+</section>
+
+
+<section class="section contact-section" id="contact">
+    <div class="heading">
+        <span>БИЗ МЕНЕН БАЙЛАНЫШ</span>
+        <h2>☎️ Байланыш</h2>
+        <p>Сунушуңузду же сурооңузду калтырыңыз.</p>
+    </div>
+    <form id="contactForm" class="contact-form">
+        <label for="contactName">Атыңыз</label>
+        <input type="text" id="contactName" required placeholder="Атыңызды жазыңыз">
+        <label for="contactEmail">Электрондук почта</label>
+        <input type="email" id="contactEmail" required placeholder="example@mail.com">
+        <label for="contactMessage">Билдирүү</label>
+        <textarea id="contactMessage" rows="5" required placeholder="Билдирүүңүздү жазыңыз..."></textarea>
+        <button type="submit" class="main-btn">Билдирүү калтыруу</button>
+        <p class="form-note">Эскертүү: бул демо версия билдирүүнү ушул браузерде гана сактайт. Чыныгы сайтта администраторго жөнөтүү үчүн сервер же почта кызматы керек.</p>
+    </form>
+</section>
+
+<footer>
+    <h3>📚 Китептер дүйнөсү</h3>
+    <p>Китеп оку — келечегиңди өзгөрт!</p>
+    <p>© 2026 Бардык укуктар корголгон.</p>
+</footer>
+
+
+<script>
+// =====================================================
+// КИТЕПТЕР ДҮЙНӨСҮ: ЭЛЕКТРОНДУК КИТЕПКАНАНЫН СКРИПТИ
+// =====================================================
+
+const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500";
+
+const defaultBooks = [
+    {
+        id: "b1", name: "Ак кеме", author: "Чыңгыз Айтматов",
+        category: "Роман", price: 350,
+        image: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=500",
+        description: "Кызыктуу адабий чыгарма.", views: 24, addedAt: "2026-01-01"
+    },
+    {
+        id: "b2", name: "Сыйкырдуу дүйнө", author: "Элдик жомок",
+        category: "Жомок", price: 180,
+        image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500",
+        description: "Балдар үчүн кызыктуу жомок.", views: 18, addedAt: "2026-01-02"
+    },
+    {
+        id: "b3", name: "Илим жана билим", author: "Ар түрдүү авторлор",
+        category: "Илим", price: 420,
+        image: "https://images.unsplash.com/photo-1532012197267-da84d127e765?w=500",
+        description: "Жаңы маалыматтар дүйнөсү.", views: 12, addedAt: "2026-01-03"
+    },
+    {
+        id: "b4", name: "Кызыктуу окуялар", author: "Ар түрдүү авторлор",
+        category: "Балдар", price: 250,
+        image: "https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=500",
+        description: "Балдар үчүн тарбиялык окуялар.", views: 9, addedAt: "2026-01-04"
+    }
+];
+
+function readStorage(key, fallback) {
+    try {
+        const value = localStorage.getItem(key);
+        return value ? JSON.parse(value) : fallback;
+    } catch (error) {
+        return fallback;
+    }
+}
+
+let books = readStorage("kitepterBooks", defaultBooks);
+let favorites = readStorage("kitepterFavorites", []);
+let shelf = readStorage("kitepterShelf", {});
+
+function saveData(key, value) {
+    try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+    } catch (error) {
+        alert("Браузердин сактагычы толуп калды. PDF файлын кичирейтип же айрым файлдарды алып салыңыз.");
+        return false;
+    }
+}
+
+function saveBooks() {
+    return saveData("kitepterBooks", books);
+}
+
+function createButton(label, className, action) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    if (className) button.className = className;
+    button.addEventListener("click", action);
+    return button;
+}
+
+function setPageBackground(page) {
+    const allowedPages = [
+        "home", "books", "categories", "newBooks", "popularBooks",
+        "favorites", "myShelf", "authors", "add", "about", "contact"
+    ];
+    if (allowedPages.includes(page)) document.body.dataset.page = page;
+}
+
+function updateFavorite(bookId) {
+    if (favorites.includes(bookId)) {
+        favorites = favorites.filter(id => id !== bookId);
+    } else {
+        favorites.push(bookId);
+    }
+    saveData("kitepterFavorites", favorites);
+    renderAll();
+}
+
+function updateShelf(bookId, status) {
+    if (status === "remove") {
+        delete shelf[bookId];
+    } else {
+        shelf[bookId] = status;
+    }
+    saveData("kitepterShelf", shelf);
+    renderAll();
+}
+
+function openPdf(book) {
+    if (!book.pdfData) {
+        alert("Бул китепке PDF файл тиркеле элек.");
+        return;
+    }
+    const win = window.open();
+    if (win) {
+        const iframe = win.document.createElement("iframe");
+        iframe.src = book.pdfData;
+        iframe.title = book.name;
+        iframe.style.cssText = "width:100%;height:100vh;border:0";
+        win.document.body.style.margin = "0";
+        win.document.body.appendChild(iframe);
+    } else {
+        alert("Браузер PDF терезесин ачууга уруксат бербеди.");
+    }
+}
+
+function showBookDetails(book) {
+    book.views = (Number(book.views) || 0) + 1;
+    saveBooks();
+    alert(`Китеп: ${book.name}
+Автор: ${book.author}
+Категория: ${book.category}
+Баасы: ${book.price} сом
+Көрүлгөн саны: ${book.views}
+Маалымат: ${book.description || "Маалымат жок."}`);    renderAll();
+}
+
+function createBookCard(book) {
+    const card = document.createElement("article");
+    card.className = "book-card";
+
+    const image = document.createElement("img");
+    image.src = book.image || FALLBACK_IMAGE;
+    image.alt = book.name;
+    image.onerror = function() { this.src = FALLBACK_IMAGE; };
+
+    const info = document.createElement("div");
+    info.className = "book-info";
+
+    const category = document.createElement("span");
+    category.className = "category";
+    category.textContent = (book.category || "Башка").toUpperCase();
+
+    const title = document.createElement("h3");
+    title.textContent = book.name;
+
+    const author = document.createElement("p");
+    author.textContent = "Автор: " + book.author;
+
+    const description = document.createElement("p");
+    description.textContent = book.description || "Маалымат жок.";
+
+    const price = document.createElement("div");
+    price.className = "price";
+    price.textContent = Number(book.price || 0).toLocaleString("ky-KG") + " сом";
+
+    const actions = document.createElement("div");
+    actions.className = "book-actions";
+
+    actions.appendChild(createButton("Маалымат", "", () => showBookDetails(book)));
+
+    const isFavorite = favorites.includes(book.id);
+    actions.appendChild(createButton(
+        isFavorite ? "♥ Сакталды" : "♡ Сүйүктүү",
+        "favorite-btn" + (isFavorite ? " is-favorite" : ""),
+        () => updateFavorite(book.id)
+    ));
+
+    const shelfStatus = shelf[book.id];
+    const shelfButton = createButton(
+        shelfStatus ? "Текчеде: " + shelfLabel(shelfStatus) : "Текчеме кошуу",
+        "shelf-btn",
+        () => {
+            const nextStatus = prompt(
+                `Окуу абалын тандаңыз:
+1 — Окуйм
+2 — Окуп жатам
+3 — Окуп бүттүм`,
+                shelfStatus === "reading" ? "2" : shelfStatus === "finished" ? "3" : "1"
+            );
+            const statuses = {"1":"want", "2":"reading", "3":"finished"};
+            if (nextStatus === null) return;
+            if (!statuses[nextStatus]) {
+                alert("1, 2 же 3 санын киргизиңиз.");
+                return;
+            }
+            updateShelf(book.id, statuses[nextStatus]);
+        }
+    );
+    actions.appendChild(shelfButton);
+
+    if (book.pdfData) {
+        actions.appendChild(createButton("PDF окуу", "", () => {
+            book.views = (Number(book.views) || 0) + 1;
+            saveBooks();
+            openPdf(book);
+            renderAll();
+        }));
+    }
+
+    if (book.custom) {
+        actions.appendChild(createButton("Өчүрүү", "small-muted", () => {
+            if (!confirm("«" + book.name + "» китебин өчүрөсүзбү?")) return;
+            books = books.filter(item => item.id !== book.id);
+            favorites = favorites.filter(id => id !== book.id);
+            delete shelf[book.id];
+            saveBooks();
+            saveData("kitepterFavorites", favorites);
+            saveData("kitepterShelf", shelf);
+            renderAll();
+        }));
+    }
+
+    info.append(category, title, author, description, price);
+    if (shelfStatus) {
+        const status = document.createElement("span");
+        status.className = "book-status";
+        status.textContent = "Текче: " + shelfLabel(shelfStatus);
+        info.appendChild(status);
+    }
+    info.appendChild(actions);
+    card.append(image, info);
+    return card;
+}
+
+function shelfLabel(status) {
+    return {
+        want: "Окуйм",
+        reading: "Окуп жатам",
+        finished: "Окуп бүттүм"
+    }[status] || "Окуйм";
+}
+
+function renderGrid(elementId, list, emptyId, emptyText) {
+    const grid = document.getElementById(elementId);
+    if (!grid) return;
+    grid.innerHTML = "";
+    list.forEach(book => grid.appendChild(createBookCard(book)));
+    if (emptyId) {
+        const empty = document.getElementById(emptyId);
+        empty.hidden = list.length > 0;
+        if (emptyText) empty.textContent = emptyText;
+    }
+}
+
+function renderCatalog() {
+    const grid = document.getElementById("bookGrid");
+    const search = document.getElementById("searchInput").value.toLocaleLowerCase().trim();
+    const category = document.getElementById("categoryFilter").value;
+    grid.innerHTML = "";
+
+    const filtered = books.filter(book => {
+        const searchable = (book.name + " " + book.author + " " + (book.description || "")).toLocaleLowerCase();
+        return searchable.includes(search) && (category === "all" || book.category === category);
+    });
+
+    filtered.forEach(book => grid.appendChild(createBookCard(book)));
+    document.getElementById("emptyMessage").hidden = filtered.length > 0;
+}
+
+function renderAuthors() {
+    const grid = document.getElementById("authorsGrid");
+    grid.innerHTML = "";
+    const authorMap = new Map();
+
+    books.forEach(book => {
+        const name = (book.author || "Белгисиз автор").trim();
+        authorMap.set(name, (authorMap.get(name) || 0) + 1);
+    });
+
+    const authors = [...authorMap.entries()].sort((a, b) => a[0].localeCompare(b[0], "ky"));
+    authors.forEach(([name, count]) => {
+        const card = document.createElement("article");
+        card.className = "author-card";
+        const avatar = document.createElement("div");
+        avatar.className = "author-avatar";
+        avatar.textContent = "✍️";
+        const title = document.createElement("h3");
+        title.textContent = name;
+        const amount = document.createElement("p");
+        amount.textContent = count + " китеп";
+        const button = createButton("Китептерин көрүү", "", () => {
+            document.getElementById("searchInput").value = name;
+            document.getElementById("categoryFilter").value = "all";
+            renderCatalog();
+            document.getElementById("books").scrollIntoView({behavior:"smooth"});
+            setPageBackground("books");
+        });
+        card.append(avatar, title, amount, button);
+        grid.appendChild(card);
+    });
+    document.getElementById("authorsEmpty").hidden = authors.length > 0;
+}
+
+function renderAll() {
+    renderCatalog();
+
+    const newest = [...books].sort((a, b) =>
+        new Date(b.addedAt || 0) - new Date(a.addedAt || 0)
+    ).slice(0, 8);
+    renderGrid("newBooksGrid", newest, "newBooksEmpty");
+
+    const popular = [...books].sort((a, b) =>
+        (Number(b.views) || 0) - (Number(a.views) || 0)
+    ).slice(0, 8);
+    renderGrid("popularBooksGrid", popular, "popularBooksEmpty");
+
+    renderGrid(
+        "favoritesGrid",
+        books.filter(book => favorites.includes(book.id)),
+        "favoritesEmpty",
+        "Сүйүктүүлөр тизмеси азырынча бош. Китеп карточкасындагы «♡ Сүйүктүү» баскычын басыңыз."
+    );
+
+    const shelfFilter = document.getElementById("shelfFilter").value;
+    const shelfBooks = books.filter(book =>
+        shelf[book.id] && (shelfFilter === "all" || shelf[book.id] === shelfFilter)
+    );
+    renderGrid(
+        "shelfGrid",
+        shelfBooks,
+        "shelfEmpty",
+        "Тандалган абалда китеп жок. Китеп карточкасынан окуу абалын белгилеңиз."
+    );
+
+    renderAuthors();
+}
+
+// Издөө жана категория боюнча тандоо
+document.getElementById("searchInput").addEventListener("input", renderCatalog);
+document.getElementById("categoryFilter").addEventListener("change", renderCatalog);
+document.getElementById("shelfFilter").addEventListener("change", renderAll);
+
+function selectCategory(category) {
+    document.getElementById("categoryFilter").value = category;
+    document.getElementById("searchInput").value = "";
+    renderCatalog();
+    document.getElementById("books").scrollIntoView({behavior:"smooth"});
+    setPageBackground("books");
+}
+
+// Жаңы китеп кошуу: мурдагы форма жана PDF функциясы сакталды
+document.getElementById("bookForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("bookName").value.trim();
+    const author = document.getElementById("bookAuthor").value.trim();
+    const category = document.getElementById("bookCategory").value;
+    const price = Number(document.getElementById("bookPrice").value);
+    const image = document.getElementById("bookImage").value.trim();
+    const description = document.getElementById("bookDescription").value.trim();
+    const file = document.getElementById("bookPdf").files[0];
+
+    if (!name || !author || !category || !Number.isFinite(price) || price < 0) {
+        alert("Бардык милдеттүү талааларды туура толтуруңуз.");
+        return;
+    }
+    if (file && file.size > 3 * 1024 * 1024) {
+        alert("PDF файл 3 МБдан чоң болбошу керек.");
+        return;
+    }
+    if (file && file.type !== "application/pdf") {
+        alert("PDF форматындагы файлды тандаңыз.");
+        return;
+    }
+
+    let pdfData = "";
+    if (file) {
+        try {
+            pdfData = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        } catch (error) {
+            alert("PDF файлын окуу мүмкүн болгон жок.");
+            return;
+        }
+    }
+
+    const newBook = {
+        id: "book-" + Date.now(),
+        name, author, category, price,
+        image: image || FALLBACK_IMAGE,
+        description,
+        pdfData,
+        custom: true,
+        views: 0,
+        addedAt: new Date().toISOString()
+    };
+
+    books.unshift(newBook);
+    if (!saveBooks()) {
+        books.shift();
+        return;
+    }
+
+    renderAll();
+    this.reset();
+    alert("Китеп ийгиликтүү кошулду!");
+    document.getElementById("books").scrollIntoView({behavior:"smooth"});
+    setPageBackground("books");
+});
+
+// Байланыш формасы: браузердин localStorage'ына сактайт (серверге жөнөтпөйт)
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    const messages = readStorage("kitepterMessages", []);
+    messages.push({
+        name: document.getElementById("contactName").value.trim(),
+        email: document.getElementById("contactEmail").value.trim(),
+        message: document.getElementById("contactMessage").value.trim(),
+        date: new Date().toISOString()
+    });
+    if (saveData("kitepterMessages", messages)) {
+        alert("Билдирүү ушул браузерде сакталды. Бул версияда ал интернет аркылуу жөнөтүлбөйт.");
+        this.reset();
+    }
+});
+
+// Мобилдик меню
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+menuToggle.addEventListener("click", () => {
+    const opened = mainNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(opened));
+    menuToggle.textContent = opened ? "✕" : "☰";
+});
+
+// Менюдагы бөлүмдөр үчүн фон жана мобилдик менюну жабуу
+document.addEventListener("click", function(event) {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const page = link.getAttribute("href").slice(1);
+    setPageBackground(page);
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "☰";
+});
+
+// Категория карточкаларын басканда каталогго өтөт
+document.querySelectorAll(".category-box").forEach(box => {
+    box.addEventListener("click", () => setPageBackground("books"));
+});
+
+// Баштапкы абал
+setPageBackground("home");
+renderAll();
+</script>
+
+
+</body>
+</html>
